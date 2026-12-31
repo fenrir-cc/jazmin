@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080D1B" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <title>JAZMIN — Siguiente nivel desbloqueado</title>
+  <meta name="description" content="Antes de empezar el 2027, tengo algo que enseñarte." />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Jazmin • 2027" />
+  <meta property="og:title" content="Una pequeña sorpresa para Jazmin ✨" />
+  <meta property="og:description" content="Antes de empezar el 2027, tengo algo que enseñarte" />
+  <meta property="og:image" content="assets/images/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portada dorada sobre azul medianoche con el nombre Jazmin y el año 2027" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Una pequeña sorpresa para Jazmin ✨" />
+  <meta name="twitter:description" content="Antes de empezar el 2027, tengo algo que enseñarte" />
+  <meta name="twitter:image" content="assets/images/og-cover.jpg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Favicon inline SVG (gold spark emblem) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080D1B'/%3E%3Cpath d='M32 10l4.5 17.5L54 32l-17.5 4.5L32 54l-4.5-17.5L10 32l17.5-4.5z' fill='none' stroke='%23D8B779' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23F5EFE3'/%3E%3C/svg%3E"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- GSAP & Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body class="state-welcome">
+  <!-- Ambient Background Layers -->
+  <div class="bg-layer bg-gradient" aria-hidden="true"></div>
+  <div class="bg-layer bg-optical-flare" id="optical-flare" aria-hidden="true"></div>
+  <div class="bg-layer bg-vignette" aria-hidden="true"></div>
+  <div class="bg-layer bg-grain" aria-hidden="true"></div>
+
+  <!-- Discreet Botanical Line-Art Ornaments -->
+  <svg class="botanical botanical-top-right" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+    <path d="M170 8C142 30 112 68 92 122" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" />
+    <path d="M140 34C122 24 108 26 98 34C112 42 128 42 140 34Z" stroke="currentColor" stroke-width="0.8" />
+    <path d="M123 62C140 58 152 64 160 76C145 79 131 74 123 62Z" stroke="currentColor" stroke-width="0.8" />
+    <path d="M108 88C91 79 78 82 68 90C82 97 96 97 108 88Z" stroke="currentColor" stroke-width="0.8" />
+    <circle cx="92" cy="122" r="2.2" fill="currentColor" opacity="0.6" />
+    <circle cx="152" cy="22" r="1.5" fill="currentColor" opacity="0.5" />
+    <circle cx="115" cy="108" r="1.2" fill="currentColor" opacity="0.45" />
+  </svg>
+
+  <svg class="botanical botanical-bottom-left" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+    <path d="M10 172C38 150 68 112 88 58" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" />
+    <path d="M40 146C58 156 72 154 82 146C68 138 52 138 40 146Z" stroke="currentColor" stroke-width="0.8" />
+    <path d="M57 118C40 122 28 116 20 104C35 101 49 106 57 118Z" stroke="currentColor" stroke-width="0.8" />
+    <path d="M72 92C89 101 102 98 112 90C98 83 84 83 72 92Z" stroke="currentColor" stroke-width="0.8" />
+    <circle cx="88" cy="58" r="2.2" fill="currentColor" opacity="0.6" />
+    <circle cx="28" cy="158" r="1.5" fill="currentColor" opacity="0.5" />
+  </svg>
+
+  <!-- Canvas Layers -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cinematic Transition Veil -->
+  <div class="transition-veil" id="transition-veil" aria-hidden="true"></div>
+
+  <!-- Top Progress & Chrome Header -->
+  <header class="top-chrome" id="top-chrome" aria-label="Progreso de la experiencia">
+    <div class="top-chrome-inner">
+      <button
+        type="button"
+        class="chrome-icon-btn"
+        id="header-back-btn"
+        aria-label="Pantalla anterior"
+        title="Anterior"
+      >
+        <i data-lucide="chevron-left"></i>
+      </button>
+
+      <div class="chrome-progress-block">
+        <div class="chrome-meta">
+          <span class="chrome-label" id="chrome-scene-label">Bienvenida</span>
+          <span class="chrome-counter" id="chrome-counter">01 / 08</span>
+        </div>
+        <div class="chrome-track" role="progressbar" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" id="chrome-progressbar">
+          <div class="chrome-fill" id="chrome-fill"></div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="chrome-icon-btn"
+        id="header-restart-btn"
+        aria-label="Reiniciar experiencia"
+        title="Volver al inicio"
+      >
+        <i data-lucide="rotate-ccw"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Single-Page Experience -->
+  <main class="app-stage" id="app-stage">
+    <!-- ==========================================================
+         ESCENA 1: BIENVENIDA
+    =========================================================== -->
+    <section class="scene scene-welcome is-active" id="scene-welcome" data-scene="0" data-label="Bienvenida" aria-label="Pantalla de bienvenida">
+      <div class="scene-inner welcome-inner">
+        <div class="welcome-eyebrow reveal-item">
+          <span class="eyebrow-line"></span>
+          <span>EDICIÓN ESPECIAL · 31 DIC 2026</span>
+          <span class="eyebrow-line"></span>
+        </div>
+
+        <h1 class="welcome-name reveal-item">Jazmin<span class="gold-ellipsis">...</span></h1>
+
+        <p class="welcome-message reveal-item">
+          Antes de que termine el año,<br />
+          tengo algo preparado para ti.
+        </p>
+
+        <p class="welcome-subphrase reveal-item">
+          “Terminaste una gran etapa… ahora comienza una nueva aventura.”
+        </p>
+
+        <div class="welcome-cta-wrap reveal-item">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-open-surprise">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <i data-lucide="sparkles"></i>
+            <span>ABRIR MI SORPRESA</span>
+          </button>
+          <p class="welcome-hint">
+            <i data-lucide="volume-2"></i>
+            <span>Recomendado con sonido suave</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         ESCENA 2: EXPEDIENTE ESPECIAL
+    =========================================================== -->
+    <section class="scene" id="scene-expediente" data-scene="1" data-label="Expediente" aria-label="Expediente especial">
+      <div class="scene-inner">
+        <div class="scene-kicker anim-enter">
+          <i data-lucide="shield-check"></i>
+          <span>ARCHIVO CONFIDENCIAL · 2026–2027</span>
+        </div>
+
+        <h2 class="scene-title anim-enter">EXPEDIENTE ESPECIAL</h2>
+
+        <article class="dossier-card anim-enter" aria-label="Ficha de Jazmin">
+          <div class="dossier-header">
+            <div class="dossier-seal" aria-hidden="true">
+              <i data-lucide="stethoscope"></i>
+            </div>
+            <div class="dossier-identity">
+              <div class="identity-row">
+                <span class="meta-key">Nombre</span>
+                <span class="meta-val meta-name">JAZMIN</span>
+              </div>
+              <div class="identity-row">
+                <span class="meta-key">Especialidad</span>
+                <span class="meta-val">OBSTETRICIA</span>
+              </div>
+            </div>
+            <div class="dossier-stamp">REF. 2027</div>
+          </div>
+
+          <div class="dossier-divider"></div>
+
+          <!-- Progress Track -->
+          <div class="expediente-progress-wrap">
+            <div class="expediente-progress-meta">
+              <span>Progreso de etapas</span>
+              <span class="gold-text" id="expediente-percent">0%</span>
+            </div>
+            <div class="expediente-progress-bar">
+              <div class="expediente-progress-fill" id="expediente-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Stages Timeline -->
+          <ol class="stages-list">
+            <li class="stage-item stage-done" data-stage="1">
+              <div class="stage-marker">
+                <i data-lucide="check"></i>
+              </div>
+              <div class="stage-body">
+                <div class="stage-top">
+                  <span class="stage-tag">ETAPA 1</span>
+                  <span class="status-pill status-done">COMPLETADA</span>
+                </div>
+                <h3 class="stage-title">Carrera universitaria</h3>
+              </div>
+            </li>
+
+            <li class="stage-item stage-done" data-stage="2">
+              <div class="stage-marker">
+                <i data-lucide="check"></i>
+              </div>
+              <div class="stage-body">
+                <div class="stage-top">
+                  <span class="stage-tag">ETAPA 2</span>
+                  <span class="status-pill status-done">COMPLETADO</span>
+                </div>
+                <h3 class="stage-title">Internado de un año</h3>
+              </div>
+            </li>
+
+            <li class="stage-item stage-next" data-stage="3">
+              <div class="stage-marker">
+                <i data-lucide="star"></i>
+              </div>
+              <div class="stage-body">
+                <div class="stage-top">
+                  <span class="stage-tag">ETAPA 3</span>
+                  <span class="status-pill status-next">PRÓXIMO DESAFÍO</span>
+                </div>
+                <h3 class="stage-title">Titulación profesional</h3>
+              </div>
+            </li>
+          </ol>
+
+          <!-- Level Unlocked Badge -->
+          <div class="unlocked-badge" id="unlocked-badge">
+            <i data-lucide="award"></i>
+            <span>¡NIVEL DESBLOQUEADO!</span>
+          </div>
+
+          <p class="dossier-quote">
+            “Detrás de cada logro hay esfuerzo, dedicación, aprendizaje y muchas historias que contar.”
+          </p>
+        </article>
+
+        <div class="scene-actions anim-enter">
+          <button type="button" class="btn btn-primary" data-go="2">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <span>VER MI SIGUIENTE MISIÓN</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+          <button type="button" class="btn btn-ghost" data-go="0">
+            <i data-lucide="chevron-left"></i>
+            <span>Volver</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         ESCENA 3: MINI EXAMEN DE JAZMIN
+    =========================================================== -->
+    <section class="scene" id="scene-quiz" data-scene="2" data-label="Mini Examen" aria-label="Mini examen de Jazmin">
+      <div class="scene-inner">
+        <div class="scene-kicker anim-enter">
+          <i data-lucide="clipboard-list"></i>
+          <span>EVALUACIÓN RECREATIVA · 0% ESTRÉS</span>
+        </div>
+
+        <h2 class="scene-title anim-enter">MINI EXAMEN DE JAZMIN</h2>
+
+        <p class="quiz-disclaimer anim-enter">
+          <i data-lucide="info"></i>
+          <span>Solo por diversión: cero preguntas trampa ni consejos médicos.</span>
+        </p>
+
+        <div class="quiz-shell anim-enter" id="quiz-shell">
+          <!-- Rendered dynamically by js/games.js -->
+        </div>
+
+        <div class="scene-actions anim-enter quiz-bottom-nav">
+          <button type="button" class="btn btn-ghost" data-go="1">
+            <i data-lucide="chevron-left"></i>
+            <span>Anterior</span>
+          </button>
+          <button type="button" class="btn btn-subtle" data-go="3" id="quiz-skip-btn">
+            <span>Ver diagnóstico</span>
+            <i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         ESCENA 4: DIAGNÓSTICO ESPECIAL
+    =========================================================== -->
+    <section class="scene" id="scene-diagnostico" data-scene="3" data-label="Diagnóstico" aria-label="Diagnóstico especial">
+      <div class="scene-inner">
+        <div class="scene-kicker anim-enter">
+          <i data-lucide="file-heart"></i>
+          <span>INFORME OFICIAL · NO CLÍNICO</span>
+        </div>
+
+        <h2 class="scene-title anim-enter">DIAGNÓSTICO ESPECIAL</h2>
+
+        <article class="report-card anim-enter">
+          <div class="report-top">
+            <div class="report-field">
+              <span class="meta-key">Paciente</span>
+              <span class="meta-val meta-name">Jazmin</span>
+            </div>
+            <div class="report-rx" aria-hidden="true">Rx</div>
+          </div>
+
+          <div class="report-block">
+            <span class="report-label">Motivo de consulta</span>
+            <p class="report-motive">“Exceso de logros desbloqueados”</p>
+          </div>
+
+          <div class="report-block">
+            <span class="report-label">Síntomas detectados</span>
+            <ul class="report-list">
+              <li>
+                <span class="list-icon"><i data-lucide="sparkles"></i></span>
+                <span>Sonrisas después de cumplir objetivos.</span>
+              </li>
+              <li>
+                <span class="list-icon"><i data-lucide="moon"></i></span>
+                <span>Cansancio acumulado de un año de internado.</span>
+              </li>
+              <li>
+                <span class="list-icon"><i data-lucide="wine"></i></span>
+                <span>Necesidad urgente de celebrar.</span>
+              </li>
+              <li>
+                <span class="list-icon"><i data-lucide="compass"></i></span>
+                <span>Posible aparición de nuevas aventuras en 2027.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="report-diagnosis-box">
+            <span class="report-label">Diagnóstico</span>
+            <p class="report-diagnosis-text">
+              “Paciente con excelentes perspectivas para el próximo año.”
+            </p>
+          </div>
+
+          <div class="report-block">
+            <span class="report-label">Tratamiento recomendado</span>
+            <div class="treatment-grid">
+              <div class="treatment-pill"><i data-lucide="coffee"></i><span>Descanso</span></div>
+              <div class="treatment-pill"><i data-lucide="party-popper"></i><span>Celebraciones</span></div>
+              <div class="treatment-pill"><i data-lucide="rocket"></i><span>Nuevos proyectos</span></div>
+              <div class="treatment-pill"><i data-lucide="sun"></i><span>Personas que aporten buenas experiencias</span></div>
+            </div>
+          </div>
+
+          <div class="report-observation">
+            <span class="observation-tag">Última observación</span>
+            <p>“Se recomienda aceptar invitaciones interesantes de vez en cuando.”</p>
+          </div>
+        </article>
+
+        <div class="scene-actions anim-enter">
+          <button type="button" class="btn btn-primary" data-go="4">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <span>CONTINUAR TRATAMIENTO</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+          <button type="button" class="btn btn-ghost" data-go="2">
+            <i data-lucide="chevron-left"></i>
+            <span>Anterior</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         ESCENA 5: RECONOCIMIENTO PERSONAL
+    =========================================================== -->
+    <section class="scene" id="scene-reconocimiento" data-scene="4" data-label="Reconocimiento" aria-label="Reconocimiento personal">
+      <div class="scene-inner recognition-inner">
+        <div class="scene-kicker anim-enter">
+          <i data-lucide="flower-2"></i>
+          <span>UN MOMENTO PARA TI</span>
+        </div>
+
+        <figure class="illustration-frame anim-enter">
+          <div class="illustration-halo" aria-hidden="true"></div>
+          <img
+            src="assets/images/obstetricia-illustration.jpg"
+            alt="Ilustración minimalista dorada de una madre sosteniendo a su bebé"
+            class="recognition-img"
+            id="recognition-img"
+            loading="eager"
+          />
+          <svg
+            class="recognition-fallback-svg"
+            id="recognition-fallback-svg"
+            viewBox="0 0 220 220"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="110" cy="110" r="96" stroke="#D8B779" stroke-width="0.6" opacity="0.35" />
+            <path d="M98 62c10-14 34-10 38 10 3 16-8 26-8 38 0 18 22 30 22 52 0 18-16 26-40 26s-42-8-42-26c0-20 18-32 22-46 3-10-4-22-4-34 0-8 4-14 12-20z" stroke="#D8B779" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M120 120c10-2 22 4 22 14s-12 20-26 20-24-8-22-20c2-10 14-12 26-14z" stroke="#F5EFE3" stroke-width="1.1" stroke-linecap="round" />
+            <circle cx="122" cy="134" r="6" stroke="#D8B779" stroke-width="1" />
+          </svg>
+        </figure>
+
+        <article class="letter-card">
+          <p class="letter-line letter-salutation" data-letter>Jazmin:</p>
+          <p class="letter-line" data-letter>Hoy terminaste una etapa importante.</p>
+          <p class="letter-line" data-letter>
+            Un año de internado, experiencias, aprendizajes, días largos y seguramente muchos momentos que siempre recordarás.
+          </p>
+          <p class="letter-line" data-letter>
+            Quizás todavía queda un último paso para conseguir ese título, pero no permitas que eso le quite importancia a todo lo que ya has logrado.
+          </p>
+          <p class="letter-line" data-letter>
+            Espero que estés muy orgullosa de ti, porque motivos no te faltan.
+          </p>
+          <p class="letter-line letter-closing" data-letter>
+            ¡Felicidades por todo lo conseguido!
+          </p>
+        </article>
+
+        <div class="scene-actions anim-enter">
+          <button type="button" class="btn btn-primary" data-go="5">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <span>DESCUBRIR EL 2027</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+          <button type="button" class="btn btn-ghost" data-go="3">
+            <i data-lucide="chevron-left"></i>
+            <span>Anterior</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         ESCENA 6: PREDICCIONES 2027
+    =========================================================== -->
+    <section class="scene" id="scene-predicciones" data-scene="5" data-label="Predicciones 2027" aria-label="Predicciones 2027">
+      <div class="scene-inner">
+        <div class="scene-kicker anim-enter">
+          <i data-lucide="sparkles"></i>
+          <span>ORÁCULO EDICIÓN 2027</span>
+        </div>
+
+        <h2 class="scene-title anim-enter">¿Qué nos tendrá preparado el 2027?</h2>
+
+        <p class="section-subtitle anim-enter">
+          Toca cada tarjeta para revelar tu predicción.
+          <span class="cards-counter" id="cards-counter">0 / 3 reveladas</span>
+        </p>
+
+        <div class="predictions-grid anim-enter" id="predictions-grid">
+          <!-- Rendered & wired by js/games.js -->
+        </div>
+
+        <p class="predictions-all-done" id="predictions-all-done" aria-live="polite">
+          Todas las señales apuntan a un 2027 inolvidable.
+        </p>
+
+        <div class="scene-actions anim-enter">
+          <button type="button" class="btn btn-primary" id="btn-to-finale" data-go="6">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <span>BRINDAR POR EL 2027</span>
+            <i data-lucide="sparkles"></i>
+          </button>
+          <button type="button" class="btn btn-ghost" data-go="4">
+            <i data-lucide="chevron-left"></i>
+            <span>Anterior</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         ESCENA 7: GRAN FINAL — AÑO NUEVO 2027
+    =========================================================== -->
+    <section class="scene scene-finale" id="scene-finale" data-scene="6" data-label="Feliz 2027" aria-label="Gran final Año Nuevo 2027">
+      <div class="scene-inner finale-inner">
+        <div class="finale-badge anim-enter">
+          <span class="badge-dot"></span>
+          <span>AÑO NUEVO · 00:00 · 2027</span>
+        </div>
+
+        <h2 class="finale-title anim-enter">
+          <span class="finale-line-sm">¡FELIZ 2027,</span>
+          <span class="finale-line-lg">JAZMIN!</span>
+        </h2>
+
+        <p class="finale-message finale-msg-1">
+          Que este nuevo año te traiga muchísimas alegrías, momentos inolvidables, sueños cumplidos y motivos para sonreír.
+        </p>
+
+        <p class="finale-message finale-msg-2">
+          Y si entre todas esas cosas aparece alguna aventura inesperada… espero tener la suerte de compartir alguna contigo.
+        </p>
+
+        <div class="finale-controls anim-enter">
+          <button type="button" class="btn btn-outline-gold" id="btn-launch-fireworks">
+            <i data-lucide="sparkles"></i>
+            <span>Lanzar más fuegos artificiales</span>
+          </button>
+          <p class="finale-tap-tip" aria-hidden="true">Toca el cielo para encender otro destello</p>
+        </div>
+
+        <div class="scene-actions anim-enter">
+          <button type="button" class="btn btn-primary" data-go="7">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <span>UNA ÚLTIMA COSA…</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+          <button type="button" class="btn btn-ghost" data-go="5">
+            <i data-lucide="chevron-left"></i>
+            <span>Anterior</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         ESCENA 8: MENSAJE FINAL CON INDIRECTA
+    =========================================================== -->
+    <section class="scene scene-indirecta" id="scene-indirecta" data-scene="7" data-label="Una última cosa" aria-label="Mensaje final">
+      <div class="scene-inner indirecta-inner">
+        <div class="indirecta-rule" aria-hidden="true"></div>
+
+        <h2 class="indirecta-title anim-enter">UNA ÚLTIMA COSA…</h2>
+
+        <div class="indirecta-body">
+          <p class="indirecta-line" data-final-line>
+            Me ha gustado descubrir esta nueva versión de nosotros.
+          </p>
+          <p class="indirecta-line" data-final-line>
+            No sé qué historia saldrá de aquí, pero por ahora me parece bastante interesante el comienzo.
+          </p>
+          <p class="indirecta-line" data-final-line>
+            Así que… ¡que no falten las próximas aventuras!
+          </p>
+        </div>
+
+        <div class="indirecta-pd-wrap" data-final-line>
+          <p class="indirecta-pd">
+            <span class="shimmer-gold">PD: Doctora, creo que tenemos algunas citas pendientes.</span>
+            <span class="emoji-keep" aria-label="guiño">😉</span>
+          </p>
+        </div>
+
+        <div class="indirecta-actions anim-enter">
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-whatsapp"
+            id="btn-whatsapp-share"
+          >
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <i data-lucide="message-circle"></i>
+            <span>Responder por WhatsApp</span>
+          </a>
+
+          <div class="indirecta-secondary-row">
+            <button type="button" class="btn btn-ghost" id="btn-copy-link">
+              <i data-lucide="link"></i>
+              <span id="copy-link-label">Copiar enlace</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-replay">
+              <i data-lucide="rotate-ccw"></i>
+              <span>Volver a empezar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Audio Controller -->
+  <aside class="audio-widget" id="audio-widget" aria-label="Control de música">
+    <div class="audio-volume-panel" id="audio-volume-panel" aria-hidden="true">
+      <button
+        type="button"
+        class="audio-mute-btn"
+        id="audio-mute-btn"
+        aria-label="Silenciar audio"
+        title="Silenciar"
+      >
+        <i data-lucide="volume-2" id="audio-vol-icon"></i>
+      </button>
+      <input
+        type="range"
+        id="audio-volume-slider"
+        class="audio-slider"
+        min="0"
+        max="100"
+        value="55"
+        aria-label="Volumen de la música"
+      />
+    </div>
+
+    <button
+      type="button"
+      class="audio-toggle-btn"
+      id="audio-toggle-btn"
+      aria-pressed="false"
+      aria-label="Activar o desactivar música"
+      title="Música instrumental"
+    >
+      <span class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <i data-lucide="music" class="audio-icon-idle"></i>
+    </button>
+
+    <button
+      type="button"
+      class="audio-expand-btn"
+      id="audio-expand-btn"
+      aria-expanded="false"
+      aria-controls="audio-volume-panel"
+      aria-label="Ajustar volumen"
+      title="Volumen"
+    >
+      <i data-lucide="sliders-horizontal"></i>
+    </button>
+  </aside>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (ordered cleanly) -->
+  <script src="js/animations.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
